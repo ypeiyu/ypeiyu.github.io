@@ -1,0 +1,16 @@
+# Local editor settings and caches
+.idea/
+.vscode/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.codex/
+.agents/
+.env
+.env.*
+*.log
+Thumbs.db
+.DS_Store
+
+# Unused original portrait; keep local only
+/images/peiyu.jpg

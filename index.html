@@ -1,392 +1,484 @@
-<!DOCTYPE HTML>
-<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1" name="viewport"/>
+    <meta content="Peiyu Yang" name="author"/>
+    <title>Peiyu Yang</title>
+    <style>
+:root {
+  color-scheme: light;
+  --background: #fff;
+  --text: #000;
+  --muted: #666;
+  --accent: #1768ac;
+  --divider: rgba(0, 0, 0, .12);
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #1c1c1d;
+  --text: #e8e8e8;
+  --muted: #aaa;
+  --accent: #2698ba;
+  --divider: #424246;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+body {
+  margin: 0;
+  padding-top: 56px;
+  background: var(--background);
+  color: var(--text);
+  font-family: "Roboto", "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.6;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.container { width: 100%; max-width: 930px; margin: 0 auto; padding: 0 15px; }
+#navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  background: var(--background);
+  border-bottom: 1px solid var(--divider);
+}
+.navbar-nav {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 24px;
+  min-height: 56px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nav-link { color: var(--text); font-size: 16px; }
+.nav-link:hover { color: var(--accent); text-decoration: none; }
+#light-toggle { border: 0; background: transparent; color: var(--text); font-size: 24px; cursor: pointer; }
+main.container { margin-top: 48px; margin-bottom: 48px; }
+h1, h2 { line-height: 1.2; font-weight: 300; }
+h1 { margin: 0 0 24px; font-size: 40px; }
+h2 { margin: 24px 0 16px; font-size: 28px; }
+p { margin: 0 0 16px; }
+strong { font-weight: 600; }
+figure { margin: 0 0 16px; }
+.profile { float: right; width: 22%; margin: 0 0 16px 24px; }
+.profile img { width: 100%; height: auto; display: block; }
+.rounded { border-radius: 4px; }
+.z-depth-1 { box-shadow: 0 2px 5px rgba(0, 0, 0, .16), 0 2px 10px rgba(0, 0, 0, .12); }
+.clearfix::after { display: block; clear: both; content: ""; }
+.news .table-responsive { max-height: 260px; overflow-y: auto; }
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { padding: 3px 5px; vertical-align: top; text-align: left; }
+.table th { width: 14%; font-weight: 400; white-space: nowrap; }
+.publications { margin-top: 24px; }
+.pub-note { color: var(--muted); font-size: 13px; }
+.bibliography { list-style: none; margin: 0; padding: 0; }
+.bibliography > li { margin-bottom: 30px; }
+.row { display: grid; grid-template-columns: 1fr 3fr; gap: 30px; }
+.preview img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: contain; background: white; }
+.title { font-weight: 600; }
+.author, .periodical { overflow-wrap: anywhere; }
+.links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.btn { display: inline-block; padding: 2px 14px; border: 1px solid var(--text); border-radius: 3px; font-size: 13px; color: var(--text); }
+a.btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.service-list { padding-left: 22px; }
+.service-list li { margin-bottom: 5px; }
+footer { background: #1c1c1d; color: #e8e8e8; font-size: 12px; padding: 9px 0; }
+footer a { color: #fff; }
+@media (max-width: 575px) {
+  .container { padding-left: 16px; padding-right: 16px; }
+  .navbar-nav { gap: 14px; }
+  .nav-link { font-size: 14px; }
+  main.container { margin-top: 30px; }
+  .profile { width: 30%; max-width: 150px; margin-left: 16px; }
+  .row { grid-template-columns: 1fr; gap: 8px; }
+  .preview figure { max-width: 230px; }
+  .table th { font-size: 13px; }
+  h1 { font-size: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+      </style>
+  </head>
+  <body class="fixed-top-nav">
+    <header>
+      <nav class="navbar navbar-light navbar-expand fixed-top" id="navbar">
+        <div class="container">
+          <ul class="navbar-nav ml-auto flex-nowrap">
+            <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#publications">Publications</a></li>
+            <li class="nav-item"><a class="nav-link" href="#academic-service">Academic Service</a></li>
+            <li><button aria-label="Change theme" id="light-toggle" title="Change theme" type="button">◐</button></li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+    <main class="container mt-5">
+      <div class="post">
+        <header class="post-header" id="about">
+          <h1 class="post-title">Peiyu Yang</h1>
+        </header>
+        <article>
+          <div class="profile float-right">
+            <figure><a href="images/peiyu.png"><img alt="Peiyu Yang" class="img-fluid z-depth-1 rounded" src="images/peiyu.png"/></a></figure>
+          </div>
+          <div class="clearfix">
+            <p>Research Fellow <br/> School of Computing and Information Systems, <br/> <a href="https://www.unimelb.edu.au/">The University of Melbourne</a></p>
+            <h2>Research</h2>
+            <p>I am a researcher with interests in explainable artificial intelligence and trustworthy machine learning.</p>
+            <div class="contacts">
+              <p><a href="mailto:peiyu.yang@unimelb.edu.au">Email</a> / <a href="https://scholar.google.com/citations?hl=en&amp;user=7Ccd9KAAAAAJ">Google Scholar</a> / <a href="https://github.com/ypeiyu">GitHub</a></p>
+            </div>
+            <h2>Short bio</h2>
+            <p>I am currently a Research Fellow at School of Computing and Information Systems, <a href="https://www.unimelb.edu.au/">The University of Melbourne</a>, advised by Dr <a href="https://fengliu90.github.io/index.html">Feng Liu</a>, Prof <a href="https://findanexpert.unimelb.edu.au/profile/639922-sarah-monazam-erfani">Sarah Erfani</a>, and Prof <a href="https://findanexpert.unimelb.edu.au/profile/6335-christopher-leckie">Christopher Leckie</a>. I finished my PhD from The University of Western Australia, advised by Dr <a href="https://findanexpert.unimelb.edu.au/profile/1050019-naveed-akhtar">Naveed Akhtar</a>, Dr <a href="https://zeyiwen.github.io/">Zeyi Wen</a> and Prof <a href="http://ajmalsaeed.net/">Ajmal Mian</a>.</p>
+          </div>
+          <h2 class="mt-4">News</h2>
+          <div class="news">
+            <div class="table-responsive">
+              <table class="table table-sm table-borderless">
+                <tr>
+                  <th scope="row">Dec., 2026</th>
+                  <td>Three papers have been accepted by <strong>ICLR 2027</strong>!</td>
+                </tr>
 
-  <title>Peiyu Yang</title>
-  
-  <meta name="author" content="Peiyu Yang">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  
-  <link rel="stylesheet" type="text/css" href="stylesheet.css">
-  <link rel="icon" type="image/png" href="images/seal_icon.png">
-</head>
+                <tr>
+                  <th scope="row">May., 2026</th>
+                  <td>Our paper <i>Semantic Robustness Certification for Vision-Language Models</i> has been accepted by <strong>ICML 2026</strong>!</td>
+                </tr>
+                <tr>
+                  <th scope="row">Apr., 2026</th>
+                  <td>Our paper <i>Towards Efficient Large Language Model Serving: A Survey on System-Aware KV Cache Optimization</i> has been accepted by <strong>ACL 2026</strong>!</td>
+                </tr>
+                <tr>
+                  <th scope="row">Feb., 2026</th>
+                  <td>Our paper <i>Attribution-Guided Model Rectification of Unreliable Neural Network Behaviors</i> has been accepted by <strong>CVPR 2026</strong>!</td>
+                </tr>
+<!--                <tr>-->
+<!--                  <th scope="row">Jul., 2024</th>-->
+<!--                  <td>Our paper <i>Regulating Model Reliance on Non-Robust Features by Smoothing Input Marginal Density</i> has been accepted by <strong>ECCV 2024</strong>!</td>-->
+<!--                </tr>-->
+<!--                <tr>-->
+<!--                  <th scope="row">Jan., 2023</th>-->
+<!--                  <td>Our paper <i>Re-Calibrating Feature Attributions for Model Interpretation</i> has been accepted by <strong>ICLR 2023 Spotlight</strong>!</td>-->
+<!--                </tr>-->
+<!--                <tr>-->
+<!--                  <th scope="row">Dec., 2022</th>-->
+<!--                  <td>Our paper <i>Local Path Integration for Attribution</i> has been accepted by <strong>AAAI 2023</strong>!</td>-->
+<!--                </tr>-->
+              </table>
+            </div>
+          </div>
+          <h2 class="mt-4" id="publications">Publications</h2>
+          <div class="publications">
+            <p class="pub-note">† indicates equal contribution. * indicates corresponding author.</p>
+            <ol class="bibliography">
+              <li>
+                <div class="row">
+                  <div class="col-sm-3 preview">
+                    <figure><img alt="Can Language Represent Semantic Variation? A Semantic Basis for VLM Robustness Audits" class="preview z-depth-1 rounded" loading="lazy" src="images/ICLR27_SemanticAudit.png"/></figure>
+                  </div>
+                  <div class="col-sm-9">
+                    <div class="title">Can Language Represent Semantic Variation? A Semantic Basis for VLM Robustness Audits</div>
+                    <div class="author"><strong>Peiyu Yang</strong>, Andrew Craig Cullen, Feng Liu, Yuchen Luo, Paul Montague, Amardeep Kaur, Christopher Leckie, Sarah Erfani.</div>
+                    <div class="periodical"><em>International Conference on Learning Representations <strong>(ICLR)</strong>, 2027</em>.</div>
+                    <div class="links"><a class="btn btn-sm z-depth-0" href="https://ypeiyu.github.io/">Paper</a> <a class="btn btn-sm z-depth-0" href="https://ypeiyu.github.io/">Code</a> <a class="btn btn-sm z-depth-0" href="data/ICLR27_SemanticAudit.bib">Bib</a></div>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <div class="row">
+                  <div class="col-sm-3 preview">
+                    <figure><img alt="Does Execution Require Target KV Fidelity? A Mixed-Fidelity KV Runtime for LLM Serving" class="preview z-depth-1 rounded" loading="lazy" src="images/ICLR27_ElasticKV.png"/></figure>
+                  </div>
+                  <div class="col-sm-9">
+                    <div class="title">Does Execution Require Target KV Fidelity? A Mixed-Fidelity KV Runtime for LLM Serving</div>
+                    <div class="author">Jiantong Jiang, Yue Yang, <strong>Peiyu Yang</strong>, Feng Liu.</div>
+                    <div class="periodical"><em>International Conference on Learning Representations <strong>(ICLR)</strong>, 2027</em>.</div>
+                    <div class="links"><a class="btn btn-sm z-depth-0" href="https://ypeiyu.github.io/">Paper</a> <a class="btn btn-sm z-depth-0" href="https://ypeiyu.github.io/">Code</a> <a class="btn btn-sm z-depth-0" href="data/ICLR27_ElasticKV.bib">Bib</a></div>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <div class="row">
+                  <div class="col-sm-3 preview">
+                    <figure><img alt="Robust Preference Alignment under Shifting Preference Distributions" class="preview z-depth-1 rounded" loading="lazy" src="images/ICLR27_KRPO.png"/></figure>
+                  </div>
+                  <div class="col-sm-9">
+                    <div class="title">Robust Preference Alignment under Shifting Preference Distributions</div>
+                    <div class="author">Yuchen Luo, Paul Montague, Andrew Craig Cullen, <strong>Peiyu Yang</strong>, Amardeep Kaur, Sarah Erfani.</div>
+                    <div class="periodical"><em>International Conference on Learning Representations <strong>(ICLR)</strong>, 2027</em>.</div>
+                    <div class="links"><a class="btn btn-sm z-depth-0" href="https://ypeiyu.github.io/">Paper</a> <a class="btn btn-sm z-depth-0" href="https://ypeiyu.github.io/">Code</a> <a class="btn btn-sm z-depth-0" href="data/ICLR27_KRPO.bib">Bib</a></div>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <div class="row">
+                  <div class="col-sm-3 preview">
+                    <figure><img alt="Semantic Robustness Certification for Vision-Language Models" class="preview z-depth-1 rounded" loading="lazy" src="images/ICML26_SemanticCert.png"/></figure>
+                  </div>
+                  <div class="col-sm-9">
+                    <div class="title">Semantic Robustness Certification for Vision-Language Models</div>
+                    <div class="author"><strong>Peiyu Yang</strong>, Paul Montague, Feng Liu, Andrew C. Cullen, Amar Kaur, Christopher Leckie, Sarah M. Erfani.</div>
+                    <div class="periodical"><em>International Conference on Machine Learning <strong>(ICML)</strong>, 2026</em>.</div>
+                    <div class="links"><a class="btn btn-sm z-depth-0" href="https://ypeiyu.github.io/">Paper</a> <a class="btn btn-sm z-depth-0" href="https://ypeiyu.github.io/">Code</a> <a class="btn btn-sm z-depth-0" href="https://ypeiyu.github.io/">Bib</a></div>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <div class="row">
+                  <div class="col-sm-3 preview">
+                    <figure><img alt="Towards Efficient Large Language Model Serving: A Survey on System-Aware KV Cache Optimization" class="preview z-depth-1 rounded" loading="lazy" src="images/acl26_skis.png"/></figure>
+                  </div>
+                  <div class="col-sm-9">
+                    <div class="title">Towards Efficient Large Language Model Serving: A Survey on System-Aware KV Cache Optimization</div>
+                    <div class="author">Jiantong Jiang, <strong>Peiyu Yang*</strong>, Rui Zhang, Feng Liu.</div>
+                    <div class="periodical"><em>Findings of the Association for Computational Linguistics <strong>(ACL Findings)</strong>, 2026</em>.</div>
+                    <div class="links"><a class="btn btn-sm z-depth-0" href="http://dx.doi.org/10.36227/techrxiv.176046306.66521015/v1">Paper</a> <a class="btn btn-sm z-depth-0" href="https://github.com/jjiantong/Awesome-KV-Cache-Optimization">Code</a> <a class="btn btn-sm z-depth-0" href="https://ypeiyu.github.io/">Bib</a></div>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <div class="row">
+                  <div class="col-sm-3 preview">
+                    <figure><img alt="Attribution-Guided Model Rectification of Unreliable Neural Network Behaviors" class="preview z-depth-1 rounded" loading="lazy" src="images/CVPR26_Editing.png"/></figure>
+                  </div>
+                  <div class="col-sm-9">
+                    <div class="title">Attribution-Guided Model Rectification of Unreliable Neural Network Behaviors</div>
+                    <div class="author"><strong>Peiyu Yang</strong>, Naveed Akhtar, Jiantong Jiang, Ajmal Mian.</div>
+                    <div class="periodical"><em>IEEE/CVF Conference on Computer Vision and Pattern Recognition <strong>(CVPR)</strong>, 2026</em>.</div>
+                    <div class="links"><a class="btn btn-sm z-depth-0" href="https://arxiv.org/pdf/2603.15656">Paper</a> <a class="btn btn-sm z-depth-0" href="https://ypeiyu.github.io/">Code</a> <a class="btn btn-sm z-depth-0" href="https://ypeiyu.github.io/">Bib</a></div>
+                  </div>
+                </div>
+              </li>
 
-<body>
-  <table style="width:100%;max-width:800px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-    <tr style="padding:0px">
-      <td style="padding:0px">
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-          <tr style="padding:0px">
-            <td style="padding:2.5%;width:63%;vertical-align:middle">
-              <p style="text-align:center">
-                <name>Peiyu Yang</name>
-              </p>
-              <p>I am a researcher with interests in explainable artificial intelligence and trustworthy machine learning.
-                  I am currently a Research Fellow at School of Computing and Information Systems, <a href="https://www.unimelb.edu.au/">The University of Melbourne</a>, advised by Dr <a href="https://fengliu90.github.io/index.html">Feng Liu</a>, Prof <a href="https://findanexpert.unimelb.edu.au/profile/639922-sarah-monazam-erfani"> Sarah Erfani </a>, and Prof <a href="https://findanexpert.unimelb.edu.au/profile/6335-christopher-leckie"> Christopher Leckie </a>.
-                  I finished my PhD from The University of Western Australia, advised by Dr <a href="https://findanexpert.unimelb.edu.au/profile/1050019-naveed-akhtar">Naveed Akhtar</a>, Dr <a href="https://zeyiwen.github.io/">Zeyi Wen</a> and Prof <a href="http://ajmalsaeed.net/">Ajmal Mian</a>.
-              </p>
-              <p style="text-align:center">
-                <a href="mailto:peiyu.yang@unimelb.edu.au">Email</a> &nbsp/&nbsp
-                <a href="https://scholar.google.com/citations?hl=en&user=7Ccd9KAAAAAJ">Google Scholar</a> &nbsp/&nbsp
-                <a href="https://github.com/ypeiyu">Github</a>
-<!--                <a href="./files/CV_Peiyu.pdf">Resume</a>-->
-<!--		<a href="data/resume.pdf">CV</a> &nbsp/&nbsp     -->
+              <li>
+                <div class="row">
+                  <div class="col-sm-3 preview">
+                    <figure><img alt="Regulating Model Reliance on Non-Robust Features by Smoothing Input Marginal Density" class="preview z-depth-1 rounded" loading="lazy" src="images/ECCV_Reg.jpg"/></figure>
+                  </div>
+                  <div class="col-sm-9">
+                    <div class="title">Regulating Model Reliance on Non-Robust Features by Smoothing Input Marginal Density</div>
+                    <div class="author"><strong>Peiyu Yang</strong>, Naveed Akhtar, Mubarak Shah, Ajmal Mian.</div>
+                    <div class="periodical"><em>European Conference on Computer Vision <strong>(ECCV)</strong></em>, 2024.</div>
+                    <div class="links"><a class="btn btn-sm z-depth-0" href="https://arxiv.org/pdf/2407.04370v1">Paper</a> <a class="btn btn-sm z-depth-0" href="https://github.com/ypeiyu/input_density_reg">Code</a> <a class="btn btn-sm z-depth-0" href="data/ECCV_Reg.bib">Bib</a></div>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <div class="row">
+                  <div class="col-sm-3 preview">
+                    <figure><img alt="Re-Calibrating Feature Attributions for Model Interpretation" class="preview z-depth-1 rounded" loading="lazy" src="images/ICLR_ValidRef.jpg"/></figure>
+                  </div>
+                  <div class="col-sm-9">
+                    <div class="title">Re-Calibrating Feature Attributions for Model Interpretation</div>
+                    <div class="author"><strong>Peiyu Yang</strong>, Naveed Akhtar, Zeyi Wen, Mubarak Shah, Ajmal Mian.</div>
+                    <div class="periodical"><em>International Conference on Learning Representations <strong>(ICLR Spotlight)</strong></em>, 2023.</div>
+                    <div class="links"><a class="btn btn-sm z-depth-0" href="https://openreview.net/pdf?id=WUWJIV2Yxtp">Paper</a> <a class="btn btn-sm z-depth-0" href="https://github.com/ypeiyu/attribution_recalibration">Code</a> <a class="btn btn-sm z-depth-0" href="data/ICLR_ValidRef.bib">Bib</a></div>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <div class="row">
+                  <div class="col-sm-3 preview">
+                    <figure><img alt="Local Path Integration for Attribution" class="preview z-depth-1 rounded" loading="lazy" src="images/AAAI_LPI.jpg"/></figure>
+                  </div>
+                  <div class="col-sm-9">
+                    <div class="title">Local Path Integration for Attribution</div>
+                    <div class="author"><strong>Peiyu Yang</strong>, Naveed Akhtar, Zeyi Wen, Ajmal Mian.</div>
+                    <div class="periodical"><em>AAAI Conference on Artificial Intelligence <strong>(AAAI)</strong></em>, 2023.</div>
+                    <div class="links"><a class="btn btn-sm z-depth-0" href="https://ojs.aaai.org/index.php/AAAI/article/view/25422">Paper</a> <a class="btn btn-sm z-depth-0" href="https://github.com/ypeiyu/LPI">Code</a> <a class="btn btn-sm z-depth-0" href="data/AAAI_LPI.bib">Bib</a></div>
+                  </div>
+                </div>
+              </li>
+              <!--
+Hidden publication.
+<li>
+ <div class="row">
+  <div class="col-sm-3 preview">
+   <figure>
+    <img alt="Multi-Grained Interpretable Network for Image Recognition" class="preview z-depth-1 rounded" loading="lazy" src="images/ICPR_MGEM.jpg"/>
+   </figure>
+  </div>
+  <div class="col-sm-9">
+   <div class="title">
+    Multi-Grained Interpretable Network for Image Recognition
+   </div>
+   <div class="author">
+    <strong>
+     Peiyu Yang
+    </strong>
+    , Zeyi Wen, Ajmal Mian.
+   </div>
+   <div class="periodical">
+    <em>
+     International Conference on Pattern Recognition
+     <strong>
+      (ICPR)
+     </strong>
+    </em>
+    , 2022.
+   </div>
+   <div class="links">
+    <a class="btn btn-sm z-depth-0" href="https://ieeexplore.ieee.org/abstract/document/9956087">
+     Link
+    </a>
+    <a class="btn btn-sm z-depth-0" href="data/ICPR_MGEM.bib">
+     Bib
+    </a>
+   </div>
+  </div>
+ </div>
+</li>
 
-              </p>
-            </td>
-            <td style="padding:2.5%;width:40%;max-width:40%">
-              <a href="images/peiyu.png"><img style="width:50%;max-width:50%" alt="profile photo" src="images/peiyu.png" class="hoverZoomLink"></a>
-            </td>
-          </tr>
-        </tbody></table>
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr>
-            <td style="padding:20px;width:100%;vertical-align:middle">
-              <heading>News</heading>
-              <p>
-                  <strong>May., 2026:</strong> Our paper <i> Semantic Robustness Certification for Vision-Language Models </i> has been accpeted by <strong>ICML 2026</strong>!
-              </p>
-              <p>
-                  <strong>Apr., 2026:</strong> Our paper <i> Towards Efficient Large Language Model Serving: A Survey on System-Aware KV Cache Optimization </i> has been accpeted by <strong>ACL 2026</strong>!
-              </p>
-              <p>
-                  <strong>Feb., 2026:</strong> Our paper <i> Attribution-Guided Model Rectification of Unreliable Neural Network Behaviors </i> has been accpeted by <strong>CVPR 2026</strong>!
-              </p>
-              <p>
-                  <strong>Jul., 2024:</strong> Our paper <i> Regulating Model Reliance on Non-Robust Features by Smoothing Input Marginal Density </i> has been accpeted by <strong>ECCV 2024</strong>!
-              </p>
-              <p>
-                  <strong>Jan., 2023:</strong> Our paper <i> Re-Calibrating Feature Attributions for Model Interpretation </i> has been accpeted by <strong>ICLR 2023 Spotlight</strong>!
-              </p>
-              <p>
-                  <strong>Dec., 2022:</strong> Our paper <i> Local Path Integration for Attribution </i> has been accpeted by <strong>AAAI 2023</strong>!
-              </p>
+-->
+              <li>
+                <div class="row">
+                  <div class="col-sm-3 preview">
+                    <figure><img alt="A Part-Aware Multi-Scale Fully Convolutional Network for Pedestrian Detection" class="preview z-depth-1 rounded" loading="lazy" src="images/TITS_PAMSFCN.jpg"/></figure>
+                  </div>
+                  <div class="col-sm-9">
+                    <div class="title">A Part-Aware Multi-Scale Fully Convolutional Network for Pedestrian Detection</div>
+                    <div class="author"><strong>Peiyu Yang</strong>, Guofeng Zhang, Lu Wang, Lisheng Xu, Qingxu Deng, Ming-Hsuan Yang.</div>
+                    <div class="periodical"><em>IEEE Transaction on on Intelligent Transportation Systems <strong>(TITS)</strong></em>, 2021.</div>
+                    <div class="links"><a class="btn btn-sm z-depth-0" href="https://ieeexplore.ieee.org/document/8960286">Paper</a> <a class="btn btn-sm z-depth-0" href="https://github.com/ypeiyu/PAMS-FCN">Code</a> <a class="btn btn-sm z-depth-0" href="data/TITS_PAMSFCN.bib">Bib</a></div>
+                  </div>
+                </div>
+              </li>
+              <!--
+Hidden publication.
+<li>
+ <div class="row">
+  <div class="col-sm-3 preview">
+   <figure>
+    <img alt="Hardhat-Wearing Detection Based on a Lightweight Convolutional Neural Network with Multi-Scale Features and a Top-Down Module" class="preview z-depth-1 rounded" loading="lazy" src="images/Sensor_TDM.jpg"/>
+   </figure>
+  </div>
+  <div class="col-sm-9">
+   <div class="title">
+    Hardhat-Wearing Detection Based on a Lightweight Convolutional Neural Network with Multi-Scale Features and a Top-Down Module
+   </div>
+   <div class="author">
+    Lu Wang, Liangbin Xie,
+    <strong>
+     Peiyu Yang
+    </strong>
+    , Qingxu Deng, Shuo Du, Lisheng Xu.
+   </div>
+   <div class="periodical">
+    <em>
+     Sensor
+    </em>
+    , 2022.
+   </div>
+   <div class="links">
+    <a class="btn btn-sm z-depth-0" href="https://www.mdpi.com/1424-8220/20/7/1868">
+     Link
+    </a>
+    <a class="btn btn-sm z-depth-0" href="data/Sensor_TDM.bib">
+     Bib
+    </a>
+   </div>
+  </div>
+ </div>
+</li>
 
-            </td>
-          </tr>
-        </tbody></table>
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-
-
-        </tbody></table>
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr>
-            <td style="padding:20px;width:100%;vertical-align:middle">
-              <heading>Publications</heading>
-            </td>
-          </tr>
-        </tbody></table>
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-
-        <p class="pub-note">
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<strong>†</strong> indicates equal contribution.
-        <strong>*</strong> indicates corresponding author.
-        </p >
-    <tr>
-            <td style="padding:20px;width:25%;vertical-align:middle">
-              <img src="images/ICML26_SemanticCert.png" alt="prl" width="240" style="box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.5);">
-            </td>
-            <td width="70%" valign="middle">
-		    <a href="https://ypeiyu.github.io/">
-              <papertitle>Semantic Robustness Certification for Vision-Language Models</papertitle>
-              </a>
-              <br>
-              <strong>Peiyu Yang</strong>,
-              Paul Montague,
-              Feng Liu,
-              Andrew C. Cullen,
-              Amar Kaur,
-              Christopher Leckie,
-              Sarah M. Erfani.
-                <br><em>International Conference on Machine Learning <strong>(ICML), 2026</em>.
-              <br>
-<!--              <br>-->
-              <br><a href="">Code</a>/<a href="">bibtex</a>
-              <br>
-            </td>
-        </tr>
-
-    <tr>
-            <td style="padding:20px;width:25%;vertical-align:middle">
-              <img src="images/acl26_skis.png" alt="prl" width="240" style="box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.5);">
-            </td>
-            <td width="75%" valign="middle">
-		    <a href="http://dx.doi.org/10.36227/techrxiv.176046306.66521015/v1">
-              <papertitle>Towards Efficient Large Language Model Serving: A Survey on System-Aware KV Cache Optimization</papertitle>
-              </a>
-              <br>
-              Jiantong Jiang,
-              <strong>Peiyu Yang*</strong>,
-              Rui Zhang,
-              Feng Liu.
-                <br><em>Findings of the Association for Computational Linguistics <strong>(ACL Findings), 2026</em>.
-              <br>
-<!--              <br>-->
-              <br><a href="https://github.com/jjiantong/Awesome-KV-Cache-Optimization">Code</a>/<a href="">bibtex</a>
-              <br>
-            </td>
-        </tr>
-
-    <tr>
-            <td style="padding:20px;width:25%;vertical-align:middle">
-              <img src="images/CVPR26_Editing.png" alt="prl" width="240" style="box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.5);">
-            </td>
-            <td width="75%" valign="middle">
-		    <a href="https://arxiv.org/pdf/2603.15656">
-              <papertitle>Attribution-Guided Model Rectification of Unreliable Neural Network Behaviors</papertitle>
-              </a>
-              <br>
-              <strong>Peiyu Yang</strong>,
-              Naveed Akhtar,
-              Jiantong Jiang,
-              Ajmal Mian.
-                <br><em>IEEE/CVF Conference on Computer Vision and Pattern Recognition <strong>(CVPR), 2026</em>.
-              <br>
-<!--              <br>-->
-              <br><a href="">Code</a>/<a href="">bibtex</a>
-              <br>
-            </td>
-        </tr>
-
-
-    <tr>
-            <td style="padding:20px;width:25%;vertical-align:middle">
-              <img src="images/TPAMI_BackX.jpg" alt="prl" width="240" style="box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.5);">
-            </td>
-            <td width="75%" valign="middle">
-		    <a href="https://arxiv.org/pdf/2405.02344">
-              <papertitle>Backdoor-based Explainable AI Benchmark for High Fidelity Evaluation of Attribution Methods</papertitle>
-              </a>
-              <br>
-              <strong>Peiyu Yang</strong>,
-              Naveed Akhtar,
-              Jiantong Jiang,
-              Ajmal Mian.
-                <br><em>Under Review</em>.
-              <br>
-          <br><a href="https://github.com/ypeiyu/BackX">Code</a>/<a href="data/TPAMI_BackX.bib">bibtex</a>
-              <br>
-            </td>
-        </tr>
-
-    <tr>
-            <td style="padding:20px;width:25%;vertical-align:middle">
-              <img src="images/CoRR24_FPGM.png" alt="prl" width="240" style="box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.5);">
-            </td>
-            <td width="75%" valign="middle">
-		    <a href="https://arxiv.org/pdf/2405.02344">
-              <papertitle>Fast-PGM: Fast Probabilistic Graphical Model Learning and Inference</papertitle>
-              </a>
-              <br>
-              Jiantong Jiang,
-              Zeyi Wen,
-              <strong>Peiyu Yang</strong>,
-              Atif Mansoor,
-              Ajmal Mian.
-                <br><em>Under Review</em>.
-              <br>
-          <br><a href="https://github.com/jjiantong/FastPGM">Code</a>/<a href="data/CoRR24_FPGM.bib">bibtex</a>
-              <br>
-            </td>
-        </tr>
-
-    <tr>
-            <td style="padding:20px;width:25%;vertical-align:middle">
-              <img src="images/ECCV_Reg.jpg" alt="prl" width="240" style="box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.5);">
-            </td>
-            <td width="75%" valign="middle">
-		    <a href="https://arxiv.org/pdf/2407.04370v1">
-              <papertitle>Regulating Model Reliance on Non-Robust Features by Smoothing Input Marginal Density</papertitle>
-              </a>
-              <br>
-              <strong>Peiyu Yang</strong>,
-              Naveed Akhtar,
-              Mubarak Shah,
-              Ajmal Mian.
-                <br><em>European Conference on Computer Vision <strong>(ECCV)</strong></em>, 2024.
-              <br>
-          <br><a href="https://github.com/ypeiyu/input_density_reg">Code</a>/<a href="data/ECCV_Reg.bib">bibtex</a>
-              <br>
-            </td>
-        </tr>
-
-	<tr>
-            <td style="padding:20px;width:25%;vertical-align:middle">
-              <img src="images/ICLR_ValidRef.jpg" alt="prl" width="240" style="box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.5);">
-            </td>
-            <td width="75%" valign="middle">
-		    <a href="https://openreview.net/pdf?id=WUWJIV2Yxtp">
-              <papertitle>Re-Calibrating Feature Attributions for Model Interpretation</papertitle>
-              </a>
-              <br>
-              <strong>Peiyu Yang</strong>,
-              Naveed Akhtar,
-              Zeyi Wen,
-              Mubarak Shah,
-              Ajmal Mian.
-                <br><em>International Conference on Learning Representations <strong>(ICLR Spotlight)</strong></em>, 2023.
-              <br>
-          <br><a href="https://github.com/ypeiyu/attribution_recalibration">Code</a>/<a href="data/ICLR_ValidRef.bib">bibtex</a>
-              <br>
-            </td>
-        </tr>
-
-	<tr>
-            <td style="padding:20px;width:25%;vertical-align:middle">
-              <img src="images/AAAI_LPI.jpg" alt="prl" width="240" style="box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.5);">
-            </td>
-            <td width="75%" valign="middle">
-		    <a href="https://ojs.aaai.org/index.php/AAAI/article/view/25422">
-              <papertitle>Local Path Integration for Attribution</papertitle>
-              </a>
-              <br>
-              <strong>Peiyu Yang</strong>,
-              Naveed Akhtar,
-              Zeyi Wen,
-              Ajmal Mian.
-	      <br><em>AAAI Conference on Artificial Intelligence <strong>(AAAI)</strong></em>, 2023.
-              <br>
-          <br><a href="https://github.com/ypeiyu/LPI">Code</a>/<a href="data/AAAI_LPI.bib">bibtex</a>
-              <br>
-            </td>
-        </tr>
-
-
-	<tr>
-            <td style="padding:20px;width:25%;vertical-align:middle">
-              <img src="images/ICPR_MGEM.jpg" alt="prl" width="240" style="box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.5);">
-            </td>
-            <td width="75%" valign="middle">
-		    <a href="https://ieeexplore.ieee.org/abstract/document/9956087">
-              <papertitle>Multi-Grained Interpretable Network for Image Recognition</papertitle>
-              </a>
-              <br>
-              <strong>Peiyu Yang</strong>,
-              Zeyi Wen,
-              Ajmal Mian.
-                <br><em>International Conference on Pattern Recognition <strong>(ICPR)</strong></em>, 2022.
-              <br>
-          <br><a href="data/ICPR_MGEM.bib">bibtex</a>
-              <br>
-            </td>
-        </tr>
-
-<!--	<tr>-->
-<!--            <td style="padding:20px;width:25%;vertical-align:middle">-->
-<!--              <img src="images/IETIP_TCFCN.jpg" alt="prl" width="240" style="box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.5);">-->
-<!--            </td>-->
-<!--            <td width="75%" valign="middle">-->
-<!--		    <a href="https://ietresearch.onlinelibrary.wiley.com/doi/full/10.1049/ipr2.12615">-->
-<!--              <papertitle>Visible Part Prediction and Temporal Calibration for Pedestrian Detection</papertitle>-->
-<!--              </a>-->
-<!--              <br>-->
-<!--              <strong>Peiyu Yang</strong>,-->
-<!--              Weixi Li,-->
-<!--              Lu Wang,-->
-<!--              Lisheng Xu,-->
-<!--              Qingxu Deng.-->
-<!--	      <br><em>IET Image Processing <strong>(IETIP)</strong>, 2023.</em>-->
-<!--              <br>-->
-<!--          <br><a href="data/IETIP_TCFCN.bib">bibtex</a>-->
-<!--              <br>-->
-<!--            </td>-->
-<!--        </tr>-->
-
-    <tr>
-            <td style="padding:20px;width:25%;vertical-align:middle">
-              <img src="images/TITS_PAMSFCN.jpg" alt="prl" width="240" style="box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.5);">
-            </td>
-            <td width="75%" valign="middle">
-		    <a href="https://ieeexplore.ieee.org/document/8960286">
-              <papertitle>A Part-Aware Multi-Scale Fully Convolutional Network for Pedestrian Detection</papertitle>
-              </a>
-              <br>
-              <strong>Peiyu Yang</strong>,
-              Guofeng Zhang,
-              Lu Wang,
-              Lisheng Xu,
-              Qingxu Deng,
-              Ming-Hsuan Yang.
-	      <br><em>IEEE Transaction on on Intelligent Transportation Systems <strong>(TITS)</strong></em>, 2021.
-              <br>
-          <br><a href="https://github.com/ypeiyu/PAMS-FCN">Code</a>/<a href="data/TITS_PAMSFCN.bib">bibtex</a>
-              <br>
-            </td>
-        </tr>
-
-	<tr>
-            <td style="padding:20px;width:25%;vertical-align:middle">
-              <img src="images/Sensor_TDM.jpg" alt="prl" width="240" style="box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.5);">
-            </td>
-            <td width="75%" valign="middle">
-		    <a href="https://www.mdpi.com/1424-8220/20/7/1868">
-              <papertitle>Hardhat-Wearing Detection Based on a Lightweight Convolutional Neural Network with Multi-Scale Features and a Top-Down Module</papertitle>
-              </a>
-              <br>
-              Lu Wang,
-              Liangbin Xie,
-              <strong>Peiyu Yang</strong>,
-              Qingxu Deng,
-              Shuo Du,
-              Lisheng Xu.
-	      <br><em>Sensor</em>, 2022.
-              <br>
-          <br><a href="data/Sensor_TDM.bib">bibtex</a>
-              <br>
-            </td>
-        </tr>
-
-	<tr>
-            <td style="padding:20px;width:25%;vertical-align:middle">
-              <img src="images/PRCV_LTDM.jpg" alt="prl" width="240" style="box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.5);">
-            </td>
-            <td width="75%" valign="middle">
-		    <a href="https://link.springer.com/chapter/10.1007/978-3-030-03341-5_6">
-              <papertitle>A Local Top-Down Module for Object Detection with Multi-scale Features</papertitle>
-              </a>
-              <br>
-              Shihua Huang,
-              Lu Wang,
-              <strong>Peiyu Yang</strong>,
-              Qingxu Deng.
-                <br><em>Chinese Conference on Pattern Recognition and Computer Vision <strong>(PRCV)</strong></em>, 2022.
-              <br>
-          <br><a href="data/PRCV_LTDM.bib">bibtex</a>
-              <br>
-            </td>
-        </tr>
-
-         </tbody></table>
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr>
-            <td style="padding:20px;width:100%;vertical-align:middle">
-              <heading>Professional Service</heading>
-                <p>
-                  Reviewer for ICLR 2025, NeurIPS 2024, ICML 2024-2025, CVPR 2024-2025, ECCV 2024, etc.
-                </p>
-            </td>
-          </tr>
-        </tbody></table>
-
-
-        </tbody></table>
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-          <tr>
-<!--            <td style="padding:0px">-->
-<!--              <br>-->
-<!--              <p style="text-align:center;font-size:small;">-->
-<!--                Created using the source code from <a style="font-size:small;" href="https://jonbarron.info">Jon Barron's website</a>-->
-<!--              </p>-->
-<!--            </td>-->
-          </tr>
-        </tbody></table>
-
-
-
-
-
-      </td>
-    </tr>
-  </table>
-</body>
-
+-->
+              <!--
+Hidden publication.
+<li>
+ <div class="row">
+  <div class="col-sm-3 preview">
+   <figure>
+    <img alt="A Local Top-Down Module for Object Detection with Multi-scale Features" class="preview z-depth-1 rounded" loading="lazy" src="images/PRCV_LTDM.jpg"/>
+   </figure>
+  </div>
+  <div class="col-sm-9">
+   <div class="title">
+    A Local Top-Down Module for Object Detection with Multi-scale Features
+   </div>
+   <div class="author">
+    Shihua Huang, Lu Wang,
+    <strong>
+     Peiyu Yang
+    </strong>
+    , Qingxu Deng.
+   </div>
+   <div class="periodical">
+    <em>
+     Chinese Conference on Pattern Recognition and Computer Vision
+     <strong>
+      (PRCV)
+     </strong>
+    </em>
+    , 2022.
+   </div>
+   <div class="links">
+    <a class="btn btn-sm z-depth-0" href="https://link.springer.com/chapter/10.1007/978-3-030-03341-5_6">
+     Link
+    </a>
+    <a class="btn btn-sm z-depth-0" href="data/PRCV_LTDM.bib">
+     Bib
+    </a>
+   </div>
+  </div>
+ </div>
+</li>
+-->
+              <li>
+                <div class="row">
+                  <div class="col-sm-3 preview">
+                    <figure><img alt="Backdoor-based Explainable AI Benchmark for High Fidelity Evaluation of Attribution Methods" class="preview z-depth-1 rounded" loading="lazy" src="images/TPAMI_BackX.jpg"/></figure>
+                  </div>
+                  <div class="col-sm-9">
+                    <div class="title">Backdoor-based Explainable AI Benchmark for High Fidelity Evaluation of Attribution Methods</div>
+                    <div class="author"><strong>Peiyu Yang</strong>, Naveed Akhtar, Jiantong Jiang, Ajmal Mian.</div>
+                    <div class="periodical"><em>Under Review</em>.</div>
+                    <div class="links"><a class="btn btn-sm z-depth-0" href="https://arxiv.org/pdf/2405.02344">Paper</a> <a class="btn btn-sm z-depth-0" href="https://github.com/ypeiyu/BackX">Code</a> <a class="btn btn-sm z-depth-0" href="data/TPAMI_BackX.bib">Bib</a></div>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <div class="row">
+                  <div class="col-sm-3 preview">
+                    <figure><img alt="Fast-PGM: Fast Probabilistic Graphical Model Learning and Inference" class="preview z-depth-1 rounded" loading="lazy" src="images/CoRR24_FPGM.png"/></figure>
+                  </div>
+                  <div class="col-sm-9">
+                    <div class="title">Fast-PGM: Fast Probabilistic Graphical Model Learning and Inference</div>
+                    <div class="author">Jiantong Jiang, Zeyi Wen, <strong>Peiyu Yang</strong>, Atif Mansoor, Ajmal Mian.</div>
+                    <div class="periodical"><em>Under Review</em>.</div>
+                    <div class="links"><a class="btn btn-sm z-depth-0" href="https://ypeiyu.github.io/">Paper</a> <a class="btn btn-sm z-depth-0" href="https://github.com/jjiantong/FastPGM">Code</a> <a class="btn btn-sm z-depth-0" href="data/CoRR24_FPGM.bib">Bib</a></div>
+                  </div>
+                </div>
+              </li>
+            </ol>
+          </div>
+          <h2 class="mt-4" id="academic-service">Academic Service</h2>
+          <ul class="service-list">
+            <li>NeurIPS Top Reviewer</li>
+            <li>ICML Silver Reviewer</li>
+            <li>Journal Reviewer: TPAMI, TMLR.</li>
+            <li>Conference Reviewer: ICML 2024–2026; NeurIPS 2024–2026; ICLR 2024–2026; CVPR 2024–2025; ECCV 2024.</li>
+          </ul>
+        </article>
+      </div>
+    </main>
+    <footer class="fixed-bottom">
+      <div class="container mt-0">© Copyright 2026 Peiyu Yang. Theme adapted from <a href="https://github.com/alshedivat/al-folio">al-folio</a>.</div>
+    </footer>
+    <script>
+   const toggle = document.getElementById('light-toggle');
+    toggle.addEventListener('click', () => {
+      const dark = document.documentElement.dataset.theme !== 'dark';
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      toggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+    });
+      </script>
+  </body>
 </html>
